@@ -18,6 +18,11 @@ export async function getAllProductsIds(request: APIRequestContext) {
   return products.map((product) => product.id);
 }
 
+export async function getNonExistentProductId(request: APIRequestContext) {
+  const productsIds = await getAllProductsIds(request);
+  return Math.max(...productsIds) + 1;
+}
+
 export async function getRandomProduct(request: APIRequestContext) {
   const products = await getAllProducts(request);
   return getRandomElement(products);
