@@ -15,7 +15,7 @@ const response = [
 //user schema
 export const User = z.object({
     id: z.number(),
-    email: z.string(),
+    email: z.email(),
     name: z.string(),
     role: z.enum(["customer", "admin"]),
     avatar: z.string()
