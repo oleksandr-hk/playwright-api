@@ -9,7 +9,7 @@ import {
   getNonExistentProductId,
   getProductById,
   updateProduct,
-} from "../utils/api-helper";
+} from "../utils/product-api-helper";
 
 test.describe("user can update product", () => {
   let createdProduct;
@@ -24,13 +24,14 @@ test.describe("user can update product", () => {
   test.skip("update product", async ({ request }) => {
     // Action
     const updatedProduct = buildUpdatedProduct();
-    const updatedProductResponse = await test.step("Update product", async () => {
-      return await updateProduct(
-        request,
-        createdProductResponse.id,
-        updatedProduct,
-      );
-    });
+    const updatedProductResponse =
+      await test.step("Update product", async () => {
+        return await updateProduct(
+          request,
+          createdProductResponse.id,
+          updatedProduct,
+        );
+      });
 
     const fetchedProductResponse =
       await test.step("Get updated product response by id", async () => {
@@ -55,28 +56,31 @@ test.describe("user can update product", () => {
     });
   });
 
+  test.afterEach(async ({ request }) => {
+    // delete created product
+    await deleteProduct(request, createdProductResponse.id);
+  });
+});
+
+test.describe("user cannot update product", () => {
   test("user cannot update non-existent product", async ({ request }) => {
     // Arrange
-    const nonExistentProductId = await test.step(
-      "Get non-existent product id",
-      async () => {
+    const nonExistentProductId =
+      await test.step("Get non-existent product id", async () => {
         return await getNonExistentProductId(request);
-      },
-    );
+      });
     const updatedProduct = buildUpdatedProduct();
 
     // Action
-    const updateProductResponse = await test.step(
-      "Update non-existent product",
-      async () => {
+    const updateProductResponse =
+      await test.step("Update non-existent product", async () => {
         return await updateProduct(
           request,
           nonExistentProductId,
           updatedProduct,
           false,
         );
-      },
-    );
+      });
 
     // Assertion
     await test.step("Verify product was not found", async () => {
@@ -85,10 +89,5 @@ test.describe("user can update product", () => {
         `Could not find any entity of type "Product"`,
       );
     });
-  });
-
-  test.afterEach(async ({ request }) => {
-    // delete created product
-    await deleteProduct(request, createdProductResponse.id);
   });
 });

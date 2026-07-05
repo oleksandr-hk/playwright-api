@@ -5,7 +5,7 @@ import {
   deleteProduct,
   getProductById,
   getProductsBySlug,
-} from "../utils/api-helper";
+} from "../utils/product-api-helper";
 
 test.describe("Get a product", async () => {
   //global variables for whole describe section

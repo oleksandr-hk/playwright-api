@@ -1,13 +1,15 @@
 # Playwright API Tests
 
 API test automation project built with [Playwright Test](https://playwright.dev/docs/api-testing).  
-The tests cover product CRUD operations and product filtering scenarios for the Platzi Fake Store API.
+The tests cover product and user API scenarios for the Platzi Fake Store API.
 
 ## Tech Stack
 
 - TypeScript
 - Playwright Test
 - Node.js
+- Faker
+- Zod
 - Platzi Fake Store API: `https://api.escuelajs.co`
 
 ## Project Structure
@@ -16,11 +18,21 @@ The tests cover product CRUD operations and product filtering scenarios for the 
 .
 ├── tests
 │   ├── products
-│   │   ├── crud-products.spec.ts
-│   │   └── filtering-products-hw.spec.ts
+│   │   ├── delete-product.spec.ts
+│   │   ├── filtering-products.spec.ts
+│   │   ├── get-products.spec.ts
+│   │   └── update-product.spec.ts
+│   ├── schemas
+│   │   └── user-schema.ts
+│   ├── users
+│   │   ├── create-user.spec.ts
+│   │   ├── get-user.spec.ts
+│   │   ├── is-available.spec.ts
+│   │   └── update-user.spec.ts
 │   └── utils
-│       ├── api-helper.ts
-│       └── data-generator-utils.ts
+│       ├── data-generator-utils.ts
+│       ├── product-api-helper.ts
+│       └── user-api-helper.ts
 ├── playwright.config.ts
 ├── package.json
 └── README.md
@@ -28,9 +40,8 @@ The tests cover product CRUD operations and product filtering scenarios for the 
 
 ## Test Coverage
 
-Current tests include:
+Product tests include:
 
-- Create product
 - Get product by id
 - Get product by slug
 - Update product
@@ -42,6 +53,17 @@ Current tests include:
 - Filter products by category
 - Combine multiple product filters
 - Negative filtering scenarios
+
+User tests include:
+
+- Get users list
+- Get user by id
+- Create user
+- Negative user creation scenarios
+- Update user with partial payload
+- Negative user update scenario
+- Check email availability
+- User response schema validation with Zod
 
 ## Prerequisites
 
@@ -84,7 +106,13 @@ npx playwright test --project=fake-platzi
 Run a specific test file:
 
 ```bash
-npx playwright test tests/products/crud-products.spec.ts
+npx playwright test tests/users/create-user.spec.ts
+```
+
+Run tests by title:
+
+```bash
+npx playwright test -g "get customer list returns correct data"
 ```
 
 List all available tests:
@@ -115,12 +143,19 @@ The project uses the following base URL:
 baseURL: "https://api.escuelajs.co"
 ```
 
+API helpers include the `/api/v1` path segment in request URLs, for example:
+
+```ts
+request.get("api/v1/products")
+request.post("api/v1/users")
+```
+
 ## Useful Helpers
 
-API helper functions are located in:
+Product API helper functions are located in:
 
 ```text
-tests/utils/api-helper.ts
+tests/utils/product-api-helper.ts
 ```
 
 They are used for reusable API actions, such as:
@@ -132,6 +167,21 @@ They are used for reusable API actions, such as:
 - `getProductsBySlug`
 - `getProductsWithPagination`
 
+User API helper functions are located in:
+
+```text
+tests/utils/user-api-helper.ts
+```
+
+They are used for reusable API actions, such as:
+
+- `createUser`
+- `updateUser`
+- `deleteUser`
+- `getAllUsers`
+- `getUseByIdResponse`
+- `checkEmailAvailability`
+
 Test data generator functions are located in:
 
 ```text
@@ -142,13 +192,26 @@ They are used for generating reusable test data, such as:
 
 - `buildNewProduct`
 - `buildUpdatedProduct`
+- `buildNewUser`
 - `generateRandomString`
 - `getRandomInt`
+
+## Schemas
+
+User schemas are located in:
+
+```text
+tests/schemas/user-schema.ts
+```
+
+They are used to validate user API responses with Zod.
 
 ## Notes
 
 This project uses a public test API, so test data and API responses may change over time.  
-Some tests create, update, and delete products during execution.
+Some tests create, update, and delete products or users during execution.
+
+Some scenarios are marked with `test.fail` when the API behavior does not match the documented expected behavior.
 
 ## Author
 

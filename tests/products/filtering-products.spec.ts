@@ -7,7 +7,7 @@ import {
   getProductsByCategory,
   getProductsByJoinFilters,
   getProductsWithPagination,
-} from "../utils/api-helper";
+} from "../utils/product-api-helper";
 import {
   generateRandomString,
   getRandomInt,
@@ -92,56 +92,61 @@ test.describe("GET products by price", { tag: ["@getProductByPrice"] }, () => {
   });
 
   // Expected failure: API/application issue, price range filtering does not work correctly.
-  test.fail("get products by price range returns products within price range", async ({
-    request,
-  }) => {
-    // Arrange
-    const randomProduct = await getRandomProduct(request);
-    const minPrice = 0;
-    const maxPrice = randomProduct.price;
+  test.fail(
+    "get products by price range returns products within price range",
+    async ({ request }) => {
+      // Arrange
+      const randomProduct = await getRandomProduct(request);
+      const minPrice = 0;
+      const maxPrice = randomProduct.price;
 
-    // Action
-    const productsByPrice = await getProductsByPriceRange(
-      request,
-      minPrice,
-      maxPrice,
-    );
+      // Action
+      const productsByPrice = await getProductsByPriceRange(
+        request,
+        minPrice,
+        maxPrice,
+      );
 
-    // Assertion
-    expect(productsByPrice.length).toBeGreaterThan(0);
+      // Assertion
+      expect(productsByPrice.length).toBeGreaterThan(0);
 
-    for (const product of productsByPrice) {
-      expect(product.price).toBeDefined();
-      expect(minPrice).toBeDefined();
-      expect(maxPrice).toBeDefined();
+      for (const product of productsByPrice) {
+        expect(product.price).toBeDefined();
+        expect(minPrice).toBeDefined();
+        expect(maxPrice).toBeDefined();
 
-      expect(product.price).toBeGreaterThanOrEqual(minPrice);
-      expect(product.price).toBeLessThanOrEqual(maxPrice);
-    }
-  });
+        expect(product.price).toBeGreaterThanOrEqual(minPrice);
+        expect(product.price).toBeLessThanOrEqual(maxPrice);
+      }
+    },
+  );
 
   // Expected failure: API/application issue, invalid price range filtering does not work correctly.
-  test.fail("get products by invalid price range returns zero products", async ({
-    request,
-  }) => {
-    // Arrange
-    const randomProduct = await getRandomProduct(request);
-    const minPrice = randomProduct.price;
-    const maxPrice = 0;
+  test.fail(
+    "get products by invalid price range returns zero products",
+    async ({ request }) => {
+      // Arrange
+      const randomProduct = await getRandomProduct(request);
+      const minPrice = randomProduct.price;
+      const maxPrice = 0;
 
-    // Action
-    const productsByPrice = await getProductsByPriceRange(
-      request,
-      minPrice,
-      maxPrice,
-    );
+      // Action
+      const productsByPrice = await getProductsByPriceRange(
+        request,
+        minPrice,
+        maxPrice,
+      );
 
-    // Assertion
-    expect(productsByPrice).toHaveLength(0);
-  });
+      // Assertion
+      expect(productsByPrice).toHaveLength(0);
+    },
+  );
 });
 
-test.describe("GET products by category", { tag: ["@getProductsByCategory"] }, () => {
+test.describe(
+  "GET products by category",
+  { tag: ["@getProductsByCategory"] },
+  () => {
     test("get products by valid category", async ({ request }) => {
       // Arrange
       const randomProduct = await getRandomProduct(request);

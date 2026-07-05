@@ -5,7 +5,7 @@ import {
   deleteProduct,
   getAllProductsIds,
   getNonExistentProductId,
-} from "../utils/api-helper";
+} from "../utils/product-api-helper";
 
 test("delete product", async ({ request }) => {
   // Arrange
@@ -28,20 +28,16 @@ test("delete product", async ({ request }) => {
 
 test("user cannot delete non-existent product", async ({ request }) => {
   // Arrange
-  const nonExistentProductId = await test.step(
-    "Get non-existent product via API",
-    async () => {
+  const nonExistentProductId =
+    await test.step("Get non-existent product via API", async () => {
       return await getNonExistentProductId(request);
-    },
-  );
-  
+    });
+
   // Action
-  const deleteProductResponse = await test.step(
-    "Delete non-existent product",
-    async () => {
+  const deleteProductResponse =
+    await test.step("Delete non-existent product", async () => {
       return await deleteProduct(request, nonExistentProductId, false);
-    },
-  );
+    });
 
   // Assertion
   await test.step("Verify error response details", async () => {

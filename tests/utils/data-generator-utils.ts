@@ -1,7 +1,11 @@
+import { faker } from '@faker-js/faker';
+
+/** Returns a random element from the provided array. */
 export function getRandomElement<T>(elements: T[]): T {
   return elements[Math.floor(Math.random() * elements.length)];
 }
 
+/** Generates a random alphanumeric string with the requested length. */
 export function generateRandomString(length: number): string {
   const characters =
     "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
@@ -12,10 +16,12 @@ export function generateRandomString(length: number): string {
   ).join("");
 }
 
+/** Generates a random integer between min and max, inclusive. */
 export function getRandomInt(min: number, max: number): number {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
+/** Builds valid product data for product creation tests. */
 export function buildNewProduct() {
   const randomNameSuffix = getRandomInt(100, 1000000);
 
@@ -34,6 +40,7 @@ export function buildNewProduct() {
   };
 }
 
+/** Builds valid product data for product update tests. */
 export function buildUpdatedProduct() {
   const randomNameSuffix = getRandomInt(100, 1000000);
 
@@ -42,5 +49,15 @@ export function buildUpdatedProduct() {
     slug: `updated-slug-${randomNameSuffix}`,
     price: 250,
     description: "updated description",
+  };
+}
+
+/** Builds valid user data for user creation tests. */
+export function buildNewUser() {
+  return {
+    name: faker.person.firstName(),
+    email: faker.internet.email(),
+    password: generateRandomString(12),
+    avatar: faker.image.avatar()
   };
 }

@@ -1,7 +1,7 @@
 import { APIRequestContext } from "@playwright/test";
-import { getRandomElement, getRandomInt } from "./data-generator-utils";
+import { getRandomElement } from "./data-generator-utils";
 
-
+/** Fetches all products from the products endpoint. */
 export async function getAllProducts(request: APIRequestContext) {
   const response = await request.get("api/v1/products", {
     failOnStatusCode: true,
@@ -10,6 +10,7 @@ export async function getAllProducts(request: APIRequestContext) {
   return products;
 }
 
+/** Fetches all product ids from the products endpoint. */
 export async function getAllProductsIds(request: APIRequestContext) {
   const response = await request.get("api/v1/products", {
     failOnStatusCode: true,
@@ -18,16 +19,19 @@ export async function getAllProductsIds(request: APIRequestContext) {
   return products.map((product) => product.id);
 }
 
+/** Returns a product id that is not present in the current products list. */
 export async function getNonExistentProductId(request: APIRequestContext) {
   const productsIds = await getAllProductsIds(request);
   return Math.max(...productsIds) + 1;
 }
 
+/** Fetches all products and returns one random product. */
 export async function getRandomProduct(request: APIRequestContext) {
   const products = await getAllProducts(request);
   return getRandomElement(products);
 }
 
+/** Fetches a single product by id. */
 export async function getProductById(
   request: APIRequestContext,
   productId: number,
@@ -40,12 +44,13 @@ export async function getProductById(
   return product;
 }
 
+/** Fetches products filtered by title. */
 export async function getProductsByTitle(
   request: APIRequestContext,
   productTitle: string,
   failOnStatusCode: boolean = true,
 ) {
-  const response = await request.get(`api/v1/products/`, {
+  const response = await request.get(`api/v1/products`, {
     failOnStatusCode,
     params: {
       title: productTitle,
@@ -55,12 +60,13 @@ export async function getProductsByTitle(
   return productsWithTitle;
 }
 
+/** Fetches products filtered by exact price. */
 export async function getProductsByPrice(
   request: APIRequestContext,
   productPrice: number,
   failOnStatusCode: boolean = true,
 ) {
-  const response = await request.get(`api/v1/products/`, {
+  const response = await request.get(`api/v1/products`, {
     failOnStatusCode,
     params: {
       price: productPrice,
@@ -70,13 +76,14 @@ export async function getProductsByPrice(
   return productsWithPrice;
 }
 
+/** Fetches products filtered by minimum and maximum price. */
 export async function getProductsByPriceRange(
   request: APIRequestContext,
   priceMin: number,
   priceMax: number,
   failOnStatusCode: boolean = true,
 ) {
-  const response = await request.get(`api/v1/products/`, {
+  const response = await request.get(`api/v1/products`, {
     failOnStatusCode,
     params: {
       price_min: priceMin,
@@ -87,12 +94,13 @@ export async function getProductsByPriceRange(
   return productsWithPrice;
 }
 
+/** Fetches products filtered by category id. */
 export async function getProductsByCategory(
   request: APIRequestContext,
   categoryId: number,
   failOnStatusCode: boolean = true,
 ) {
-  const response = await request.get(`api/v1/products/`, {
+  const response = await request.get(`api/v1/products`, {
     failOnStatusCode,
     params: {
       categoryId,
@@ -102,6 +110,7 @@ export async function getProductsByCategory(
   return productsWithPrice;
 }
 
+/** Fetches products filtered by category, title, and price range. */
 export async function getProductsByJoinFilters(
   request: APIRequestContext,
   categoryId: number,
@@ -110,7 +119,7 @@ export async function getProductsByJoinFilters(
   priceMax: number,
   failOnStatusCode: boolean = true,
 ) {
-  const response = await request.get(`api/v1/products/`, {
+  const response = await request.get(`api/v1/products`, {
     failOnStatusCode,
     params: {
       categoryId,
@@ -123,6 +132,7 @@ export async function getProductsByJoinFilters(
   return productsWithFilters;
 }
 
+/** Fetches a product by its slug. */
 export async function getProductsBySlug(
   request: APIRequestContext,
   slug: string,
@@ -135,13 +145,14 @@ export async function getProductsBySlug(
   return productsWithRequiredSlug;
 }
 
+/** Fetches products using offset and limit pagination. */
 export async function getProductsWithPagination(
   request: APIRequestContext,
   offset: number,
   limit: number,
   failOnStatusCode: boolean = true,
 ) {
-  const response = await request.get(`api/v1/products/`, {
+  const response = await request.get(`api/v1/products`, {
     failOnStatusCode,
     params: {
       offset,
@@ -152,6 +163,7 @@ export async function getProductsWithPagination(
   return productsWithOffsetAndLimit;
 }
 
+/** Creates a product with the provided product data. */
 export async function createProduct(
   request: APIRequestContext,
   productData,
@@ -165,6 +177,7 @@ export async function createProduct(
   return createdProduct;
 }
 
+/** Updates a product by id with the provided product data. */
 export async function updateProduct(
   request: APIRequestContext,
   productId: number,
@@ -179,6 +192,7 @@ export async function updateProduct(
   return updatedProduct;
 }
 
+/** Deletes a product by id. */
 export async function deleteProduct(
   request: APIRequestContext,
   productId: number,
