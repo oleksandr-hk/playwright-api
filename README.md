@@ -1,7 +1,12 @@
 # Playwright API Tests
 
-API test automation project built with [Playwright Test](https://playwright.dev/docs/api-testing).  
-The tests cover product and user API scenarios for the Platzi Fake Store API.
+API test automation project built with [Playwright Test](https://playwright.dev/docs/api-testing).
+
+The repository contains API tests for several practice services:
+
+- Platzi Fake Store API
+- Conduit / Learn WebdriverIO demo API
+- News API
 
 ## Tech Stack
 
@@ -9,30 +14,52 @@ The tests cover product and user API scenarios for the Platzi Fake Store API.
 - Playwright Test
 - Node.js
 - Faker
+- Dotenv
 - Zod
-- Platzi Fake Store API: `https://api.escuelajs.co`
 
 ## Project Structure
 
 ```text
 .
-├── tests
-│   ├── products
-│   │   ├── delete-product.spec.ts
-│   │   ├── filtering-products.spec.ts
-│   │   ├── get-products.spec.ts
-│   │   └── update-product.spec.ts
-│   ├── schemas
-│   │   └── user-schema.ts
-│   ├── users
-│   │   ├── create-user.spec.ts
-│   │   ├── get-user.spec.ts
-│   │   ├── is-available.spec.ts
-│   │   └── update-user.spec.ts
+├── app
+│   ├── conduit
+│   │   ├── fixtures
+│   │   │   └── fixture.ts
+│   │   └── types.ts
+│   ├── news
+│   │   ├── fixtures
+│   │   │   └── news-fixture.ts
+│   │   └── test-data
+│   │       └── get-news.data.ts
+│   ├── platzi
+│   │   └── schemas
+│   │       └── user-schema.ts
 │   └── utils
-│       ├── data-generator-utils.ts
-│       ├── product-api-helper.ts
-│       └── user-api-helper.ts
+│       ├── conduit
+│       │   ├── conduit-api-helper.ts
+│       │   ├── data-generator-utils.ts
+│       │   └── file-utils.ts
+│       └── platzi
+│           ├── data-generator-utils.ts
+│           ├── product-api-helper.ts
+│           └── user-api-helper.ts
+├── tests
+│   ├── conduit
+│   │   └── update-settings.spec.ts
+│   ├── news
+│   │   └── news
+│   │       └── get-news.spec.ts
+│   └── platzi
+│       ├── products
+│       │   ├── delete-product.spec.ts
+│       │   ├── filtering-products.spec.ts
+│       │   ├── get-products.spec.ts
+│       │   └── update-product.spec.ts
+│       └── users
+│           ├── create-user.spec.ts
+│           ├── get-user.spec.ts
+│           ├── is-available.spec.ts
+│           └── update-user.spec.ts
 ├── playwright.config.ts
 ├── package.json
 └── README.md
@@ -40,8 +67,9 @@ The tests cover product and user API scenarios for the Platzi Fake Store API.
 
 ## Test Coverage
 
-Product tests include:
+### Platzi products
 
+- Get products
 - Get product by id
 - Get product by slug
 - Update product
@@ -54,16 +82,27 @@ Product tests include:
 - Combine multiple product filters
 - Negative filtering scenarios
 
-User tests include:
+### Platzi users
 
 - Get users list
 - Get user by id
 - Create user
 - Negative user creation scenarios
 - Update user with partial payload
-- Negative user update scenario
+- Negative user update scenarios
 - Check email availability
 - User response schema validation with Zod
+
+### Conduit
+
+- Create dynamic test user
+- Authenticate user and create authorized API context
+- Get current user settings
+- Update user settings
+
+### News API
+
+- Get news using reusable fixture and test data
 
 ## Prerequisites
 
@@ -89,6 +128,33 @@ Install dependencies:
 npm install
 ```
 
+## Environment Variables
+
+The project uses `.env` and loads it in `playwright.config.ts` via `dotenv`.
+
+Create a `.env` file in the project root:
+
+```env
+FAKE_BASE_URL=https://api.escuelajs.co
+CONDUIT_BASE_URL=https://conduit-api.learnwebdriverio.com
+CONDUIT_DEFAULT_EMAIL=your_email@example.com
+CONDUIT_PASSWORD=your_password
+```
+
+Do not commit `.env` to Git. It is ignored by `.gitignore`.
+
+## Playwright Projects
+
+Configured projects:
+
+```text
+fake-platzi  -> tests/platzi
+news         -> tests/news
+counduit     -> tests/conduit
+```
+
+Note: the Conduit project is currently named `counduit` in `playwright.config.ts`.
+
 ## Running Tests
 
 Run all tests:
@@ -97,22 +163,34 @@ Run all tests:
 npx playwright test
 ```
 
-Run tests only for the configured project:
+Run Platzi tests:
 
 ```bash
 npx playwright test --project=fake-platzi
 ```
 
+Run Conduit tests:
+
+```bash
+npx playwright test --project=counduit
+```
+
+Run News tests:
+
+```bash
+npx playwright test --project=news
+```
+
 Run a specific test file:
 
 ```bash
-npx playwright test tests/users/create-user.spec.ts
+npx playwright test tests/conduit/update-settings.spec.ts --project=counduit
 ```
 
 Run tests by title:
 
 ```bash
-npx playwright test -g "get customer list returns correct data"
+npx playwright test -g "user can update setting"
 ```
 
 List all available tests:
@@ -129,89 +207,62 @@ After running tests, open the Playwright HTML report:
 npx playwright show-report
 ```
 
-## Configuration
-
-The main Playwright configuration is located in:
-
-```text
-playwright.config.ts
-```
-
-The project uses the following base URL:
-
-```ts
-baseURL: "https://api.escuelajs.co"
-```
-
-API helpers include the `/api/v1` path segment in request URLs, for example:
-
-```ts
-request.get("api/v1/products")
-request.post("api/v1/users")
-```
-
 ## Useful Helpers
 
-Product API helper functions are located in:
+### Platzi helpers
 
 ```text
-tests/utils/product-api-helper.ts
+app/utils/platzi/product-api-helper.ts
+app/utils/platzi/user-api-helper.ts
+app/utils/platzi/data-generator-utils.ts
 ```
 
-They are used for reusable API actions, such as:
+Used for reusable product/user API actions and test data generation.
 
-- `createProduct`
-- `updateProduct`
-- `deleteProduct`
-- `getProductById`
-- `getProductsBySlug`
-- `getProductsWithPagination`
-
-User API helper functions are located in:
+### Conduit helpers
 
 ```text
-tests/utils/user-api-helper.ts
+app/utils/conduit/conduit-api-helper.ts
+app/utils/conduit/data-generator-utils.ts
+app/conduit/fixtures/fixture.ts
+app/conduit/types.ts
 ```
 
-They are used for reusable API actions, such as:
+Used for:
 
-- `createUser`
-- `updateUser`
-- `deleteUser`
-- `getAllUsers`
-- `getUseByIdResponse`
-- `checkEmailAvailability`
+- creating users
+- getting auth tokens
+- creating authorized request contexts
+- getting current user settings
+- updating user settings
+- defining Conduit-specific types
 
-Test data generator functions are located in:
+### News helpers
 
 ```text
-tests/utils/data-generator-utils.ts
+app/news/fixtures/news-fixture.ts
+app/news/test-data/get-news.data.ts
 ```
 
-They are used for generating reusable test data, such as:
-
-- `buildNewProduct`
-- `buildUpdatedProduct`
-- `buildNewUser`
-- `generateRandomString`
-- `getRandomInt`
+Used for News API request setup and reusable test data.
 
 ## Schemas
 
-User schemas are located in:
+Platzi user schemas are located in:
 
 ```text
-tests/schemas/user-schema.ts
+app/platzi/schemas/user-schema.ts
 ```
 
 They are used to validate user API responses with Zod.
 
 ## Notes
 
-This project uses a public test API, so test data and API responses may change over time.  
-Some tests create, update, and delete products or users during execution.
+This project uses public practice APIs, so test data and API responses may change over time.
 
-Some scenarios are marked with `test.fail` when the API behavior does not match the documented expected behavior.
+Some tests create, update, and delete test data during execution.
+
+Some scenarios may be marked with `test.fail` when the API behavior does not match the documented expected behavior.
 
 ## Author
 
