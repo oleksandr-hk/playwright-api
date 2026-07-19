@@ -3,9 +3,9 @@ import {
   createUser,
   getAllUsersResponse,
   getUseByIdResponse,
-} from "../utils/user-api-helper";
-import { User, Users } from "../schemas/user-schema";
-import { buildNewUser } from "../utils/data-generator-utils";
+} from "../../../app/utils/platzi/user-api-helper";
+import { User, Users } from "../../../app/platzi/schemas/user-schema";
+import { buildNewUser } from "../../../app/utils/platzi/data-generator-utils";
 
 test("get customer list returns correct data", async ({ request }) => {
   //act

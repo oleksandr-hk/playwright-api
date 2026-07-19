@@ -1,12 +1,16 @@
 import { expect, test } from "@playwright/test";
-import { createUser, getAllUsers, getUseByIdResponse } from "../utils/user-api-helper";
-import { User } from "../schemas/user-schema";
-import { buildNewUser } from "../utils/data-generator-utils";
+import {
+  createUser,
+  getAllUsers,
+  getUseByIdResponse,
+} from "../../../app/utils/platzi/user-api-helper";
+import { User } from "../../../app/platzi/schemas/user-schema";
+import { buildNewUser } from "../../../app/utils/platzi/data-generator-utils";
 
 test.describe("create customer via post", async () => {
   let generatedUser;
 
-  test.beforeEach(async ({request }) => {
+  test.beforeEach(async ({ request }) => {
     //arrange
     generatedUser = buildNewUser();
   });
@@ -66,7 +70,9 @@ test.describe("create customer via post", async () => {
     });
   });
 
-  test("user can't create a customer without required fields", async ({request}) => {
+  test("user can't create a customer without required fields", async ({
+    request,
+  }) => {
     //arrange
     delete generatedUser.name;
 
@@ -77,16 +83,20 @@ test.describe("create customer via post", async () => {
       });
 
     //assert
-    await test.step("verify user wasn't created" , async () => {
+    await test.step("verify user wasn't created", async () => {
       expect(createdUserResponse.status()).toBe(500);
       const allUsers = await getAllUsers(request);
-      expect(allUsers.find(user => user.email == generatedUser.email)).toBeFalsy();
-    })
+      expect(
+        allUsers.find((user) => user.email == generatedUser.email),
+      ).toBeFalsy();
+    });
   });
 
-   test("user can't create a customer with invalid email", async ({request}) => {
+  test("user can't create a customer with invalid email", async ({
+    request,
+  }) => {
     //arrange
-    generatedUser.email = "testEmailgmail.com"
+    generatedUser.email = "testEmailgmail.com";
 
     //act
     const createdUserResponse =
@@ -95,17 +105,19 @@ test.describe("create customer via post", async () => {
       });
 
     //assert
-    await test.step("verify user wasn't created" , async () => {
+    await test.step("verify user wasn't created", async () => {
       expect(createdUserResponse.status()).toBe(400);
       const allUsers = await getAllUsers(request);
-      expect(allUsers.find(user => user.email == generatedUser.email)).toBeFalsy();
+      expect(
+        allUsers.find((user) => user.email == generatedUser.email),
+      ).toBeFalsy();
     });
 
-    await test.step("verify user creation error message" , async () => {
+    await test.step("verify user creation error message", async () => {
       const errorResponse = await createdUserResponse.json();
       expect.soft(errorResponse.message).toContain("email must be an email");
       expect.soft(errorResponse.error).toEqual("Bad Request");
       expect.soft(errorResponse.statusCode).toEqual(400);
-    })
+    });
   });
 });

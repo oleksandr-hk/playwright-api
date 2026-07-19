@@ -7,11 +7,11 @@ import {
   getProductsByCategory,
   getProductsByJoinFilters,
   getProductsWithPagination,
-} from "../utils/product-api-helper";
+} from "../../../app/utils/platzi/product-api-helper";
 import {
   generateRandomString,
   getRandomInt,
-} from "../utils/data-generator-utils";
+} from "../../../app/utils/platzi/data-generator-utils";
 
 test.describe("GET products by title", { tag: ["@getProductByTitle"] }, () => {
   test("product search by valid title return results", async ({ request }) => {

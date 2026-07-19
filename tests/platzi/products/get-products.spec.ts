@@ -1,11 +1,11 @@
 import { expect, test } from "@playwright/test";
-import { buildNewProduct } from "../utils/data-generator-utils";
+import { buildNewProduct } from "../../../app/utils/platzi/data-generator-utils";
 import {
   createProduct,
   deleteProduct,
   getProductById,
   getProductsBySlug,
-} from "../utils/product-api-helper";
+} from "../../../app/utils/platzi/product-api-helper";
 
 test.describe("Get a product", async () => {
   //global variables for whole describe section

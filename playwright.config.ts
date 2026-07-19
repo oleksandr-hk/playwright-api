@@ -4,9 +4,9 @@ import { defineConfig, devices } from '@playwright/test';
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
  */
-// import dotenv from 'dotenv';
-// import path from 'path';
-// dotenv.config({ path: path.resolve(__dirname, '.env') });
+import dotenv from 'dotenv';
+import path from 'path';
+dotenv.config({ path: path.resolve(__dirname, '.env') });
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -36,7 +36,18 @@ export default defineConfig({
   projects: [
     {
       name: 'fake-platzi',
-      use: { baseURL: "https://api.escuelajs.co" },
+      use: { baseURL: process.env.FAKE_BASE_URL },
+      testDir: "tests/platzi"
+    },
+     {
+      name: 'news',
+      use: { baseURL: "https://newsapi.org" },
+      testDir: "tests/news"
+    },
+    {
+      name: 'counduit',
+      use: { baseURL: process.env.CONDUIT_BASE_URL },
+      testDir: "tests/conduit"
     }
   ]
 });

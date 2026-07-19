@@ -2,14 +2,14 @@ import test, { expect } from "@playwright/test";
 import {
   buildNewProduct,
   buildUpdatedProduct,
-} from "../utils/data-generator-utils";
+} from "../../../app/utils/platzi/data-generator-utils";
 import {
   createProduct,
   deleteProduct,
   getNonExistentProductId,
   getProductById,
   updateProduct,
-} from "../utils/product-api-helper";
+} from "../../../app/utils/platzi/product-api-helper";
 
 test.describe("user can update product", () => {
   let createdProduct;
