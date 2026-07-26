@@ -1,5 +1,8 @@
 import { APIRequestContext } from "@playwright/test";
 import {
+  Article,
+  ArticleData,
+  ArticleResponse,
   RegisteredUserData,
   RegisterUserData,
   RegisterUserResponse,
@@ -67,4 +70,19 @@ export async function getUser(request: APIRequestContext): Promise<UserData> {
 
   const json: UserDataResponse = await response.json();
   return json.user;
+}
+
+export async function createArticle(
+  request: APIRequestContext,
+  article: ArticleData,
+): Promise<Article> {
+  const response = await request.post("/api/articles", {
+    data: {
+      article
+    },
+    failOnStatusCode: true,
+  });
+
+  const json: ArticleResponse = await response.json();
+  return json.article;
 }

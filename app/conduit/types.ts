@@ -30,3 +30,29 @@ export type UserData = {
 export type UserDataResponse = {
   user: UserData;
 };
+
+export type ArticleData = {
+  title: string;
+  description: string;
+  body: string;
+  tagList: string[];
+};
+
+export type ArticleAuthor = {
+  username: string;
+  image: string;
+  following: false;
+};
+
+export type Article = ArticleData & {
+    slug: string;
+    createdAt: string;
+    updatedAt: string;
+    favorited: boolean;
+    favoritesCount: number;
+    author: ArticleAuthor;
+};
+
+export type ArticleResponse = {
+  article: Article;
+};

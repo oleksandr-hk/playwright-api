@@ -1,4 +1,4 @@
-import { faker } from '@faker-js/faker';
+import { faker } from "@faker-js/faker";
 
 /** Returns a random element from the provided array. */
 export function getRandomElement<T>(elements: T[]): T {
@@ -58,6 +58,6 @@ export function buildNewUser() {
     name: faker.person.firstName(),
     email: faker.internet.email(),
     password: generateRandomString(12),
-    avatar: faker.image.avatar()
+    avatar: faker.image.avatar(),
   };
 }
