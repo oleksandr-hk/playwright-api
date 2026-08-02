@@ -1,6 +1,6 @@
-import { test } from "../../../app/news/fixtures/news-fixture";
+import { test } from "../../apps/news/fixtures/news-fixture";
 import { expect } from "@playwright/test";
-import { testData } from "../../../app/news/test-data/get-news.data";
+import { testData } from "../../apps/news/test-data/get-news.data";
 
 for (const {
   testName,

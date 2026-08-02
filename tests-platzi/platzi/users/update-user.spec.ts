@@ -4,12 +4,12 @@ import {
   deleteUser,
   getUseByIdResponse,
   updateUser,
-} from "../../../app/utils/platzi/user-api-helper";
-import { User } from "../../../app/platzi/schemas/user-schema";
+} from "../../../apps/utils/platzi/user-api-helper";
+import { User } from "../../../apps/platzi/schemas/user-schema";
 import {
   buildNewUser,
   generateRandomString,
-} from "../../../app/utils/platzi/data-generator-utils";
+} from "../../../apps/utils/platzi/data-generator-utils";
 
 test.describe("update customer via put", async () => {
   let generatedUser;

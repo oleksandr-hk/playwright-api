@@ -1,5 +1,5 @@
 import { APIRequestContext } from "@playwright/test";
-import { UserData, UserDataResponse } from "../conduit/types";
+import { UserData, UserDataResponse } from "../types";
 
 export class UserController {
   request: APIRequestContext;

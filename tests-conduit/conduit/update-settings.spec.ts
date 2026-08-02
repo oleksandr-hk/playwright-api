@@ -1,8 +1,7 @@
-import { buildNewUser } from "../../app/utils/conduit/data-generator-utils";
-import { UserController } from "../../app/controllers/UserController";
-import process from "process";
-import { test } from "../../app/conduit/fixtures/fixture";
-import { expect, request as APIRequest } from "@playwright/test";
+import { buildNewUser } from "../../apps/utils/conduit/data-generator-utils";
+import { UserController } from "../../apps/conduit/controllers/UserController";
+import { test } from "../../apps/conduit/fixtures/fixture";
+import { expect } from "@playwright/test";
 
 test.describe("user settings", async () => {
   test("user can successfully update setting", async ({

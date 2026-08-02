@@ -1,4 +1,4 @@
-import { defineConfig, devices } from "@playwright/test";
+import { defineConfig } from "@playwright/test";
 
 /**
  * Read environment variables from file.
@@ -12,11 +12,11 @@ dotenv.config({ path: path.resolve(__dirname, ".env") });
  * See https://playwright.dev/docs/test-configuration.
  */
 export default defineConfig({
-  testDir: "./tests",
+  testDir: ".",
   /* Run tests in files in parallel */
   fullyParallel: true,
   //globalSetup: "./global-setup.ts",
-  globalTeardown: './global-teardown.ts',
+  globalTeardown: "./global-teardown.ts",
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
   /* Retry on CI only */
@@ -39,23 +39,23 @@ export default defineConfig({
     {
       name: "fake-platzi",
       use: { baseURL: process.env.FAKE_BASE_URL },
-      testDir: "tests/platzi",
+      testDir: "./tests-platzi/platzi",
     },
     {
       name: "news",
       use: { baseURL: "https://newsapi.org" },
-      testDir: "tests/news",
+      testDir: "./tests-news/news",
     },
     {
       name: "conduit",
       use: { baseURL: process.env.CONDUIT_BASE_URL },
-      testDir: "tests/conduit",
+      testDir: "./tests-conduit/conduit",
       dependencies: ["conduit-setup"],
     },
     {
       name: "conduit-setup",
       use: { baseURL: process.env.CONDUIT_BASE_URL },
-      testDir: "tests/conduit/setup",
+      testDir: "./tests-conduit/conduit/setup",
       testMatch: "**/*.setup.ts",
     },
   ],

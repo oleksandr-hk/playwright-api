@@ -3,9 +3,9 @@ import {
   createUser,
   getAllUsers,
   getUseByIdResponse,
-} from "../../../app/utils/platzi/user-api-helper";
-import { User } from "../../../app/platzi/schemas/user-schema";
-import { buildNewUser } from "../../../app/utils/platzi/data-generator-utils";
+} from "../../../apps/utils/platzi/user-api-helper";
+import { User } from "../../../apps/platzi/schemas/user-schema";
+import { buildNewUser } from "../../../apps/utils/platzi/data-generator-utils";
 
 test.describe("create customer via post", async () => {
   let generatedUser;

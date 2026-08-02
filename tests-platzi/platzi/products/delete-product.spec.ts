@@ -1,11 +1,11 @@
 import { expect, test } from "@playwright/test";
-import { buildNewProduct } from "../../../app/utils/platzi/data-generator-utils";
+import { buildNewProduct } from "../../../apps/utils/platzi/data-generator-utils";
 import {
   createProduct,
   deleteProduct,
   getAllProductsIds,
   getNonExistentProductId,
-} from "../../../app/utils/platzi/product-api-helper";
+} from "../../../apps/utils/platzi/product-api-helper";
 
 test("delete product", async ({ request }) => {
   // Arrange

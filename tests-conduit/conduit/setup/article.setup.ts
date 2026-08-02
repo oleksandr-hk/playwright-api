@@ -1,6 +1,6 @@
 import { expect } from "@playwright/test";
-import { createArticle } from "../../../app/utils/conduit/conduit-api-helper";
-import { test } from "../../../app/conduit/fixtures/fixture";
+import { createArticle } from "../../../apps/utils/conduit/conduit-api-helper";
+import { test } from "../../../apps/conduit/fixtures/fixture";
 
 const articles = [
   {

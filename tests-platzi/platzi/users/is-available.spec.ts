@@ -3,11 +3,11 @@ import {
   checkEmailAvailability,
   createUser,
   deleteUser,
-} from "../../../app/utils/platzi/user-api-helper";
+} from "../../../apps/utils/platzi/user-api-helper";
 import {
   buildNewUser,
   generateRandomString,
-} from "../../../app/utils/platzi/data-generator-utils";
+} from "../../../apps/utils/platzi/data-generator-utils";
 
 test.describe("check email availability via post", async () => {
   let createdUserIds;

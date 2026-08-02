@@ -1,4 +1,3 @@
-import { request as APIRequest } from "@playwright/test";
 import { faker } from "@faker-js/faker";
 import { test as base} from "./base-fixture"
 
