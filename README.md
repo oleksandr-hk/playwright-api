@@ -21,11 +21,18 @@ The repository contains API tests for several practice services:
 
 ```text
 .
-├── app
+├── apps
 │   ├── conduit
+│   │   ├── controllers
+│   │   │   └── UserController.ts
 │   │   ├── fixtures
 │   │   │   └── fixture.ts
 │   │   └── types.ts
+│   ├── fixtures
+│   │   ├── Users.ts
+│   │   ├── base-fixture.ts
+│   │   ├── fixture-test.spec.ts
+│   │   └── products-fixtures.ts
 │   ├── news
 │   │   ├── fixtures
 │   │   │   └── news-fixture.ts
@@ -45,10 +52,12 @@ The repository contains API tests for several practice services:
 │           └── user-api-helper.ts
 ├── tests
 │   ├── conduit
+│   │   ├── setup
+│   │   │   └── article.setup.ts
+│   │   ├── update-settings-negative.spec.ts
 │   │   └── update-settings.spec.ts
 │   ├── news
-│   │   └── news
-│   │       └── get-news.spec.ts
+│   │   └── get-news.spec.ts
 │   └── platzi
 │       ├── products
 │       │   ├── delete-product.spec.ts
@@ -60,6 +69,8 @@ The repository contains API tests for several practice services:
 │           ├── get-user.spec.ts
 │           ├── is-available.spec.ts
 │           └── update-user.spec.ts
+├── global-setup.ts
+├── global-teardown.ts
 ├── playwright.config.ts
 ├── package.json
 └── README.md
@@ -148,12 +159,11 @@ Do not commit `.env` to Git. It is ignored by `.gitignore`.
 Configured projects:
 
 ```text
-fake-platzi  -> tests/platzi
-news         -> tests/news
-counduit     -> tests/conduit
+fake-platzi   -> tests/platzi
+news          -> tests/news
+conduit       -> tests/conduit (depends on conduit-setup)
+conduit-setup -> tests/conduit/setup/*.setup.ts
 ```
-
-Note: the Conduit project is currently named `counduit` in `playwright.config.ts`.
 
 ## Running Tests
 
@@ -172,7 +182,7 @@ npx playwright test --project=fake-platzi
 Run Conduit tests:
 
 ```bash
-npx playwright test --project=counduit
+npx playwright test --project=conduit
 ```
 
 Run News tests:
@@ -184,7 +194,7 @@ npx playwright test --project=news
 Run a specific test file:
 
 ```bash
-npx playwright test tests/conduit/update-settings.spec.ts --project=counduit
+npx playwright test tests/conduit/update-settings.spec.ts --project=conduit
 ```
 
 Run tests by title:
@@ -212,9 +222,9 @@ npx playwright show-report
 ### Platzi helpers
 
 ```text
-app/utils/platzi/product-api-helper.ts
-app/utils/platzi/user-api-helper.ts
-app/utils/platzi/data-generator-utils.ts
+apps/utils/platzi/product-api-helper.ts
+apps/utils/platzi/user-api-helper.ts
+apps/utils/platzi/data-generator-utils.ts
 ```
 
 Used for reusable product/user API actions and test data generation.
@@ -222,10 +232,11 @@ Used for reusable product/user API actions and test data generation.
 ### Conduit helpers
 
 ```text
-app/utils/conduit/conduit-api-helper.ts
-app/utils/conduit/data-generator-utils.ts
-app/conduit/fixtures/fixture.ts
-app/conduit/types.ts
+apps/utils/conduit/conduit-api-helper.ts
+apps/utils/conduit/data-generator-utils.ts
+apps/conduit/controllers/UserController.ts
+apps/conduit/fixtures/fixture.ts
+apps/conduit/types.ts
 ```
 
 Used for:
@@ -240,8 +251,8 @@ Used for:
 ### News helpers
 
 ```text
-app/news/fixtures/news-fixture.ts
-app/news/test-data/get-news.data.ts
+apps/news/fixtures/news-fixture.ts
+apps/news/test-data/get-news.data.ts
 ```
 
 Used for News API request setup and reusable test data.
@@ -251,7 +262,7 @@ Used for News API request setup and reusable test data.
 Platzi user schemas are located in:
 
 ```text
-app/platzi/schemas/user-schema.ts
+apps/platzi/schemas/user-schema.ts
 ```
 
 They are used to validate user API responses with Zod.

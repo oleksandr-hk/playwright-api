@@ -39,23 +39,23 @@ export default defineConfig({
     {
       name: "fake-platzi",
       use: { baseURL: process.env.FAKE_BASE_URL },
-      testDir: "./tests-platzi/platzi",
+      testDir: "./tests/platzi",
     },
     {
       name: "news",
       use: { baseURL: "https://newsapi.org" },
-      testDir: "./tests-news/news",
+      testDir: "./tests/news",
     },
     {
       name: "conduit",
       use: { baseURL: process.env.CONDUIT_BASE_URL },
-      testDir: "./tests-conduit/conduit",
+      testDir: "./tests/conduit",
       dependencies: ["conduit-setup"],
     },
     {
       name: "conduit-setup",
       use: { baseURL: process.env.CONDUIT_BASE_URL },
-      testDir: "./tests-conduit/conduit/setup",
+      testDir: "./tests/conduit/setup",
       testMatch: "**/*.setup.ts",
     },
   ],
