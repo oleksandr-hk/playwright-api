@@ -37,16 +37,6 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
-      name: "fake-platzi",
-      use: { baseURL: process.env.FAKE_BASE_URL },
-      testDir: "./tests/platzi",
-    },
-    {
-      name: "news",
-      use: { baseURL: "https://newsapi.org" },
-      testDir: "./tests/news",
-    },
-    {
       name: "conduit",
       use: { baseURL: process.env.CONDUIT_BASE_URL },
       testDir: "./tests/conduit",
@@ -55,7 +45,7 @@ export default defineConfig({
     {
       name: "conduit-setup",
       use: { baseURL: process.env.CONDUIT_BASE_URL },
-      testDir: "./tests/conduit/setup",
+      testDir: "./tests/conduit/fixtures/setup",
       testMatch: "**/*.setup.ts",
     },
   ],

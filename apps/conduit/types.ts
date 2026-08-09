@@ -32,10 +32,10 @@ export type UserDataResponse = {
 };
 
 export type ArticleData = {
-  title: string;
-  description: string;
-  body: string;
-  tagList: string[];
+  title?: string;
+  description?: string;
+  body?: string;
+  tagList?: string[];
 };
 
 export type ArticleAuthor = {

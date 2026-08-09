@@ -1,6 +1,6 @@
 import { expect } from "@playwright/test";
-import { createArticle } from "../../../apps/utils/conduit/conduit-api-helper";
-import { test } from "../../../apps/conduit/fixtures/fixture";
+import { createArticle } from "../../../../utils/conduit/conduit-api-helper";
+import { test } from "../fixtures";
 
 const articles = [
   {
@@ -25,7 +25,7 @@ const articles = [
 
 for (const article of articles) {
   test(`create article ${article.title}`, async ({ request }) => {
-    console.log("Article setup")
+    console.log("Article setup");
     const responseArticle = await createArticle(request, article);
     expect(responseArticle.title).toBe(article.title);
     expect(responseArticle.description).toBe(article.description);

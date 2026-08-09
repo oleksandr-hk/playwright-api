@@ -8,7 +8,7 @@ import {
   RegisterUserResponse,
   UserData,
   UserDataResponse,
-} from "../../conduit/types";
+} from "../../apps/conduit/types";
 
 /** Get auth token for user*/
 export async function getAuthToken(

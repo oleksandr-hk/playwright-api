@@ -1,5 +1,5 @@
 import { faker } from "@faker-js/faker";
-import { UserData } from "../../conduit/types";
+import { ArticleData, UserData } from "../../apps/conduit/types";
 
 /** Builds valid user data for conduit */
 export function buildNewUser(): UserData {
@@ -15,3 +15,14 @@ export function buildNewUser(): UserData {
     image: faker.image.url(),
   };
 }
+
+/** Builds valid random article data for conduit. */
+export function buildNewArticle(): ArticleData {
+  return {
+    title: faker.lorem.words({ min: 2, max: 5 }),
+    description: faker.lorem.sentence(),
+    body: faker.lorem.paragraph(),
+    tagList: [faker.word.noun()],
+  };
+}
+

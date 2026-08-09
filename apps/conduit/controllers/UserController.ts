@@ -1,59 +1,40 @@
-import { APIRequestContext } from "@playwright/test";
 import { UserData, UserDataResponse } from "../types";
+import { BaseController } from "./BaseController";
 
-export class UserController {
-  request: APIRequestContext;
-  userEndpoint = "api/users";
+//Задача 3. UserController
+export class UserController extends BaseController {
+  userEndpoint = "api/user";
 
-  constructor(request: APIRequestContext) {
-    this.request = request;
-  }
-
-  async login(email: string, password: string): Promise<string> {
-    const response = await this.request.post("/api/users/login", {
-      data: {
-        user: {
-          email,
-          password,
-        },
-      },
-      failOnStatusCode: true,
+  async getCurrentUser(options?: {
+    failOnStatusCode?: boolean;
+    timeout?: number;
+  }) {
+    return await this.request.get(this.userEndpoint, {
+      failOnStatusCode: options?.failOnStatusCode,
     });
-
-    const json = await response.json();
-    return await json.user.token;
   }
 
-  async getCurrentUser(token: string) {
-    const response = await this.request.get("/api/user", {
-      headers: {
-        Authorization: `Token ${token}`,
-      },
-      failOnStatusCode: true,
-    });
-
-    const json: UserDataResponse = await response.json();
-    return json.user;
-  }
-
-  async updateUser(token: string, userData: UserData): Promise<UserData> {
-    const response = await this.updateUserResponse(token, userData);
-
-    const json: UserDataResponse = await response.json();
-    return json.user;
-  }
-
-  async updateUserResponse(
-    token: string,
+  async updateUser(
     userData: UserData,
-    failOnStatusCode = true,
+    options?: { failOnStatusCode?: boolean; timeout?: number },
   ) {
-    return await this.request.put("/api/user", {
-      headers: token ? { Authorization: `Token ${token}` } : {},
+    return await this.request.put(this.userEndpoint, {
       data: {
         user: userData,
       },
-      failOnStatusCode,
+      failOnStatusCode: options?.failOnStatusCode,
+    });
+  }
+
+  async createUser(
+    userData: UserData,
+    options?: { failOnStatusCode?: boolean; timeout?: number },
+  ) {
+    return await this.request.put(this.userEndpoint, {
+      data: {
+        user: userData,
+      },
+      failOnStatusCode: options?.failOnStatusCode,
     });
   }
 }
