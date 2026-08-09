@@ -102,17 +102,7 @@ npm install
 
 ## Environment Variables
 
-The project uses `.env` and loads it in `playwright.config.ts` via `dotenv`.
-
-Create a `.env` file in the project root:
-
-```env
-CONDUIT_BASE_URL=https://conduit-api.learnwebdriverio.com
-CONDUIT_EMAIL=your_email@example.com
-CONDUIT_PASSWORD=your_password
-```
-
-Do not commit `.env` to Git. It is ignored by `.gitignore`.
+The project loads local environment variables from `.env` via `dotenv`. The file is ignored by Git and its contents are intentionally not documented here.
 
 The authorization fixture caches a validated JWT in `.token`. Treat this file as a secret and regenerate it when the credentials change.
 
